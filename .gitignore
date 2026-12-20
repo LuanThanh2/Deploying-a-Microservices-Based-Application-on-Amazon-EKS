@@ -43,3 +43,6 @@ kubeconfig.*
 .vscode/
 .idea/
 .DS_Store
+minh-chung/
+/05_RetailStore_k8s_manifests_with_Data_Plane/README.md
+/05_RetailStore_k8s_manifests_with_Data_Plane/verify.sh
