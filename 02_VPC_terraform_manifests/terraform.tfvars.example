@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and adjust for your environment.
+environment_name = "dev"
+aws_region       = "us-east-1"
+
+vpc_cidr       = "10.0.0.0/16"
+subnet_newbits = 8
+
+tags = {
+  Terraform = "true"
+  Project   = "retail-store"
+  Owner     = "your-name"
+}
+
+enable_nat_gateway = false

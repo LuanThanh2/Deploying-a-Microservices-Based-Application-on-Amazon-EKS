@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars and adjust for your environment.
+aws_region        = "us-east-1"
+environment_name  = "dev"
+business_division = "retail"
+
+cluster_name              = "eksdemo1"
+cluster_version           = "1.37"
+cluster_service_ipv4_cidr = "172.20.0.0/16"
+
+tags = {
+  Terraform = "true"
+  Project   = "retail-store"
+  Owner     = "your-name"
+}
+
+# Replace this example with your public IPv4 address without a CIDR suffix.
+admin_ipv4s = ["192.0.2.1"]

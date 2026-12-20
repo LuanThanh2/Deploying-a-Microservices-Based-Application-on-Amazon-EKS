@@ -1,0 +1,16 @@
+20/12/2026 05:41:31 +07
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+ui         1/1     1            1           32m
+catalog    1/1     1            1           6m9s
+carts      1/1     1            1           4m46s
+checkout   1/1     1            1           4m52s
+orders     1/1     1            1           4m48s
+catalog → mysql
+carts → dynamodb → Items
+checkout → redis
+orders → postgres → sqs
+Catalog có 12 sản phẩm.
+http://retail-store-http-ip-mode-1259408925.us-east-1.elb.amazonaws.com/
+Trang chủ trả về HTTP 200
+UI kết nối được 4/4 backend.
+http://retail-store-http-ip-mode-1259408925.us-east-1.elb.amazonaws.com/topology

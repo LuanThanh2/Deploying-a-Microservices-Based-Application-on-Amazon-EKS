@@ -1,0 +1,45 @@
+# Terraform working directories and local state. Keep .terraform.lock.hcl in Git.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tflock
+
+# Local inputs and backend settings. Commit the .example templates.
+*.tfvars
+*.tfvars.json
+*.tfbackend
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Saved plans and Terraform logs
+tfplan
+tfplan.*
+*.tfplan
+*.tfplan.*
+*.plan
+plan.out
+crash.log
+crash.*.log
+terraform.log
+
+# Local credentials, environment and Kubernetes configuration
+.aws/
+.kube/
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# Local workspace
+*.code-workspace
+.vscode/
+.idea/
+.DS_Store

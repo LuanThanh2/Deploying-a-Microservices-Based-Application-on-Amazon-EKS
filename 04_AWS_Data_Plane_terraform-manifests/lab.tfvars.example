@@ -1,0 +1,7 @@
+# Optional lab settings for terraform plan -var-file=lab.tfvars
+# Applying these settings enables billable AWS resources.
+enable_catalog_rds     = true
+enable_cart_dynamodb   = true
+enable_checkout_redis  = true
+enable_orders_postgres = true
+enable_orders_sqs      = true

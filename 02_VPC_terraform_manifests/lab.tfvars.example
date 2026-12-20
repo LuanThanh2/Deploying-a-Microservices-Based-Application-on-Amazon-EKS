@@ -1,0 +1,3 @@
+# Optional lab settings for terraform plan -var-file=lab.tfvars
+# Applying these settings creates a billable NAT gateway.
+enable_nat_gateway = true

@@ -1,0 +1,9 @@
+# Optional lab settings for terraform plan -var-file=lab.tfvars
+# Applying these settings creates a billable EKS cluster and worker nodes.
+enable_eks_cluster = true
+
+enable_ondemand_nodegroup = true
+enable_spot_nodegroup     = true
+spot_desired_size         = 3
+
+enable_eks_addons = true

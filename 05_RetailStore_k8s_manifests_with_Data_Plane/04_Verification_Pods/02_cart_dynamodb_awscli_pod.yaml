@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: carts-dynamodb-client
+  namespace: default
+spec:
+  serviceAccountName: carts
+  containers:
+  - name: aws-cli
+    image: public.ecr.aws/aws-cli/aws-cli:2.27.49
+    command:
+    - /bin/sh
+    - -ec
+    args:
+    - |
+      aws dynamodb query --table-name "$TABLE_NAME" --index-name idx_global_customerId \
+        --key-condition-expression 'customerId = :customer' \
+        --expression-attribute-values '{":customer":{"S":"lesson-05-read-probe"}}' \
+        --select COUNT --query Count --no-cli-pager
+    env:
+    - name: AWS_REGION
+      valueFrom:
+        configMapKeyRef:
+          name: carts
+          key: AWS_REGION
+    - name: TABLE_NAME
+      valueFrom:
+        configMapKeyRef:
+          name: carts
+          key: RETAIL_CART_PERSISTENCE_DYNAMODB_TABLE_NAME
+    - name: HOME
+      value: /tmp
+    resources:
+      requests:
+        cpu: 20m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
+    securityContext:
+      runAsUser: 1000
+      runAsNonRoot: true
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+  restartPolicy: Never
+  activeDeadlineSeconds: 150
+  terminationGracePeriodSeconds: 5

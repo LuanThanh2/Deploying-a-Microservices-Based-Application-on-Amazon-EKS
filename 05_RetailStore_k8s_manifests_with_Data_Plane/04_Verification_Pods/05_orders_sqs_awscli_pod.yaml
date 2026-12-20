@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: orders-sqs-client
+  namespace: default
+spec:
+  serviceAccountName: orders
+  containers:
+  - name: aws-cli
+    image: public.ecr.aws/aws-cli/aws-cli:2.27.49
+    command:
+    - /bin/sh
+    - -ec
+    args:
+    - |
+      queue_url=$(aws sqs get-queue-url --queue-name "$SQS_QUEUE_NAME" --query QueueUrl --output text)
+      aws sqs get-queue-attributes --queue-url "$queue_url" \
+        --attribute-names ApproximateNumberOfMessages ApproximateNumberOfMessagesDelayed \
+        --query Attributes --no-cli-pager
+    env:
+    - name: AWS_REGION
+      valueFrom:
+        configMapKeyRef:
+          name: orders
+          key: AWS_REGION
+    - name: SQS_QUEUE_NAME
+      valueFrom:
+        configMapKeyRef:
+          name: orders
+          key: RETAIL_ORDERS_MESSAGING_SQS_TOPIC
+    - name: HOME
+      value: /tmp
+    resources:
+      requests:
+        cpu: 20m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
+    securityContext:
+      runAsUser: 1000
+      runAsNonRoot: true
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+  restartPolicy: Never
+  activeDeadlineSeconds: 150
+  terminationGracePeriodSeconds: 5

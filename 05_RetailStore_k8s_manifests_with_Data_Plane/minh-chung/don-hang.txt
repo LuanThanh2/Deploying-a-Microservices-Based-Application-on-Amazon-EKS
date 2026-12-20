@@ -1,0 +1,13 @@
+UI /topology 200
+UI / 200
+Product a1258cd2-176c-4507-ade6-746dab5ad625 Aqua Ace GT
+UI /cart 200
+DynamoDB Items quantity after add 1
+UI /checkout 200
+Checkout read-back from Redis 1 item
+UI /checkout 200
+UI /checkout/delivery 200
+UI /checkout/payment 200
+Demo Order ID d895c37b-565c-46fc-bbbf-f6a0d172c00e
+Orders API / PostgreSQL matches 1
+DynamoDB Items quantity after checkout 0

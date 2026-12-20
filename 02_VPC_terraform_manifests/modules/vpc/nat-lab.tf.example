@@ -1,0 +1,22 @@
+# Rename to nat-lab.tf to create the NAT gateway and EIP on the next apply.
+# Rename back to nat-lab.tf.example and apply again to remove both.
+# This exercise leaves private subnet routing unchanged.
+
+resource "aws_eip" "nat_lab" {
+  domain = "vpc"
+
+  tags = merge(var.tags, {
+    Name = "${var.environment_name}-nat-lab-eip"
+  })
+}
+
+resource "aws_nat_gateway" "nat_lab" {
+  allocation_id = aws_eip.nat_lab.id
+  subnet_id     = aws_subnet.public[local.azs[0]].id
+
+  depends_on = [aws_internet_gateway.igw]
+
+  tags = merge(var.tags, {
+    Name = "${var.environment_name}-nat-lab"
+  })
+}
